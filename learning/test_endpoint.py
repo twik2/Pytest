@@ -43,10 +43,10 @@ def assert_field_type(data, field, expected_type):
 
 
 @pytest.mark.parametrize("endpoint", WIDGET_ENDPOINTS)
-def test_widgets_contract(api_session, base_url, endpoint):
+def test_widgets_contract(api_session, base_url, endpoint, employee_code):
     response = api_session.post(
         f"{base_url}{endpoint}",
-        json={"code": "00000450"},
+        json={"code": employee_code},
         timeout=60,
     )
 
