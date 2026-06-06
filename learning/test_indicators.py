@@ -2,8 +2,8 @@ import pytest
 
 from learning.conftest import api_session
 from learning.helpers import assert_field_type, assert_has_required_fields
-from learning.test_indicators import test_profit_indicator_with_invalid_payload_do_not_leak_technical_details
-base_url = "http://ya.ru"
+from learning.test_endpoint import test_widgets_with_invalid_code_do_not_leak_technical_details
+base_url = "https://ya.ru"
 profit_endpoint = "/service/api/sales/employee/indicators/profit"
 employee_code = "00000450"
 from learning.test_endpoint import TECHNICAL_ERROR_WORDS
@@ -37,7 +37,7 @@ def test_profit_indicator_contract (api_session, base_url, profit_endpoint, empl
     assert assert_has_required_fields(data, "status")
 
 # Негативный тест
-test_profit_indicator_with_invalid_payload_do_not_leak_technical_details(
+test_widgets_with_invalid_code_do_not_leak_technical_details(
     api_session = api_session(),
     base_url = base_url,
     endpoint = profit_endpoint,
